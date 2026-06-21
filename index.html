@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Super Majed Game js</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <!-- Home Screen -->
+        <div id="home-screen">
+            <div class="home-content">
+                <h1 class="game-title">SUPER MAJED<br>ADVENTURE</h1>
+                <div class="title-decoration">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <p class="game-subtitle">A Classic Pixel Platformer</p>
+                
+                <div class="character-display">
+                    <div class="pixel-character" style="background-image: url('assets/player.png'); background-size: contain; background-repeat: no-repeat; background-position: center; width: 50px; height: 50px;"></div>
+                    <div class="pixel-character" style="background-image: url('assets/coin.png'); background-size: contain; background-repeat: no-repeat; background-position: center; width: 30px; height: 30px; animation: coinSpin 1s linear infinite;"></div>
+                    <div class="pixel-character" style="background-image: url('assets/d.png'); background-size: contain; background-repeat: no-repeat; background-position: center; width: 30px; height: 30px;"></div>
+                </div>
+                
+                <div class="button-container">
+                    <button id="start-button" class="game-btn start-btn">► START GAME</button>
+                    <button id="about-button" class="game-btn about-btn">? ABOUT</button>
+                </div>
+                <div class="home-footer">
+                    <p>◄ ARROWS TO MOVE ► • SPACE TO JUMP</p>
+                </div>
+                <div class="version">v1.0 - PIXEL EDITION</div>
+            </div>
+        </div>
+
+        <!-- About Modal -->
+        <div id="about-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-about" class="close-btn">✕</button>
+                <h2>◆ ABOUT THIS GAME ◆</h2>
+                <div class="about-section">
+                    <h3>▣ HOW TO PLAY ▣</h3>
+                    <ul>
+                        <li><strong>◄ ARROW KEYS ►:</strong> Move left and right</li>
+                        <li><strong>SPACE:</strong> Jump</li>
+                        <li><strong>▼ ARROW DOWN:</strong> Use camel to travel to next level (when on top)</li>
+                    </ul>
+                </div>
+                <div class="pixel-divider"></div>
+                <div class="about-section">
+                    <h3>▣ GAME FEATURES ▣</h3>
+                    <ul>
+                        <li>◄ Multiple levels with increasing difficulty ►</li>
+                        <li>◄ Collect coins for bonus points ►</li>
+                        <li>◄ Defeat enemies by jumping on them ►</li>
+                        <li>◄ Find treasure chests with power-ups ►</li>
+                        <li>◄ Travel through camel to advance levels ►</li>
+                    </ul>
+                </div>
+                <div class="pixel-divider"></div>
+                <div class="about-section">
+                    <h3>▣ OBJECTIVE ▣</h3>
+                    <p>Navigate through each level, collect coins, defeat enemies, and reach the camel to advance to the next level. You have 3 lives - use them wisely!</p>
+                </div>
+                <div class="about-section">
+                    <h3>▣ SCORING ▣</h3>
+                    <ul>
+                        <li>◆ Coin: +50 points</li>
+                        <li>◆ Enemy defeat: +100 points</li>
+                        <li>◆ Treasure chest: may contain +100 points or power fruit </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over">
+            <div class="game-over-content">
+                <h2 id="game-over-title">GAME OVER</h2>
+                <p class="score-display">SCORE: <span id="final-score">0</span></p>
+                <div class="game-over-buttons">
+                    <button id="restart-button" class="game-btn restart-btn">↻ PLAY AGAIN</button>
+                    <button id="home-button" class="game-btn home-btn">◄ BACK TO HOME</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div class="ui">
+                <p>Levels: <span id="level">1</span></p>
+                <p>Timer: <span id="timer">0:00</span></p>
+                <p>Score: <span id="score">0</span></p>
+                <p>Lives: <span id="lives">3</span></p>
+            </div>
+
+            <div id="game-area">
+                <div id="world">
+                    <div id="majed"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <p>Controls:</p>
+                <p>Arrow Keys: Move Left/Right</p>
+                <p>Down Arrow: Take a Tour with Camel (When on top of it)</p>
+                <p>ESC: Pause Game</p>
+            </div>
+        </div>
+
+        <!-- Performance Monitor -->
+        <div id="performance-monitor">
+            <div class="perf-title">▣ PERFORMANCE ▣</div>
+            <div class="perf-row"><span>FPS:</span> <span id="perf-fps">60</span></div>
+            <div class="perf-row"><span>AVG:</span> <span id="perf-avg-fps">60</span></div>
+            <div class="perf-row"><span>MIN:</span> <span id="perf-min-fps">60</span></div>
+            <div class="perf-row"><span>FRAME:</span> <span id="perf-frame-time">0.0ms</span></div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="modal">
+            <div class="pause-content">
+                <h2>▣ PAUSED ▣</h2>
+                <div class="pause-stats">
+                    <p>LEVEL: <span id="pause-level">1</span></p>
+                    <p>SCORE: <span id="pause-score">0</span></p>
+                    <p>TIME: <span id="pause-timer">0:00</span></p>
+                </div>
+                <div class="pause-buttons">
+                    <button id="continue-btn" class="game-btn pause-btn">► CONTINUE</button>
+                    <button id="pause-restart-btn" class="game-btn pause-btn">↻ RESTART</button>
+                </div>
+                <p class="pause-hint">PRESS ESC TO RESUME</p>
+            </div>
+        </div>
+
+        <script type="module" src="js/main.js"></script>
+
+    </body>
+</html>
